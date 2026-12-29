@@ -24,6 +24,7 @@ jobs:
             latest.json
             delta.json
             sms.json
+            sms-model.json
             regions.json
             NOTICE.txt
             LICENSE-geo.txt
