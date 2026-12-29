@@ -1,0 +1,31 @@
+name: Validate number feed
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - run: |
+          python3 -m unittest
+          if git show HEAD^:latest.json > "$RUNNER_TEMP/base.json" 2>/dev/null; then
+            python3 build.py --check --base "$RUNNER_TEMP/base.json"
+          else
+            python3 build.py --check
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Quietline-feed
+          path: |
+            latest.json
+            delta.json
+            sms.json
+            regions.json
+            NOTICE.txt
+            LICENSE-geo.txt
+          retention-days: 5
+
