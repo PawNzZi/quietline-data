@@ -4,7 +4,7 @@
 
 ## 配套文件
 
-- sms-model.json 为清静 0.5 起可单独更新的中文三分类权重包。v1 的 754 条训练样本均为合成文本，包内仅包含版本、样本数和相邻汉字的三类整数权重。应用在用户手动检查时下载，校验 UTF-8 payload 的 SHA-256 和版本。不要提交私人学习数据。
+- sms-model.json 为清静 0.5 起可单独更新的中文三分类权重包。v2 使用 1,110 条自编组合样本和 240 条公开日常短信的脱敏特征，推广及垃圾类均为自编。公开语料仅参与正常类的弱标注，特征仅取预设词表内的汉字对。来源为 Tao Chen and Min-Yen Kan (2013), [Creating a Live, Public Short Message Service Corpus](https://doi.org/10.1007/s10579-012-9197-9)，[NUS 中文语料](https://github.com/kite1988/nus-sms-corpus) 2015-03-09 版。未发布原文、联系人或元数据，包内仅包含版本、样本数和相邻汉字的三类整数权重。应用在用户手动检查时下载，校验 UTF-8 payload 的 SHA-256 和版本。不要提交私人学习数据。
 
 - latest.json 是完整目录。修改 CSV 后运行生成器会额外输出 delta.json，记录上一个版本到新版本的删除和新增或改类。请将两个文件一起发布，客户端会核对基线和合并后的摘要。跨版本不兼容时会读取完整目录。
 - regions.json 是可选离线前缀索引。数据来自 [Google libphonenumber](https://github.com/google/libphonenumber/blob/master/resources/geocoding/zh/86.txt)，随附 NOTICE.txt 和 LICENSE-geo.txt。按前缀排序，每条 6 字节，大端 32 位前缀和 16 位地区索引。SHA-256 覆盖城市表的 UTF-8 文本（逐行、末行带 LF）与二进制记录拼接结果。当前版本包含 130139 条记录，部分来源数据年代较早。用 python regions.py 可重新下载并转换，请复核变化并保留许可说明。
